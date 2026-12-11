@@ -1,4 +1,5 @@
 ﻿using Fifa_Simulation.Teams;
+using Fifa_Simulation.Helpers;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -127,7 +128,8 @@ namespace Fifa_Simulation.Tournaments
                 Team a = roundTeams[i];
                 Team b = roundTeams[i + 1];
 
-                Team winner = new Helpers.Match(a, b).Play();
+                MatchResult result = new Match(a, b).Play();
+                Team winner = result.Winner;
                 Team loser = winner == a ? b : a;
 
                 writer.WriteLine($"{a.name} vs {b.name} --- Winner: {winner.name}");

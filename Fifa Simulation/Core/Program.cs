@@ -22,11 +22,12 @@ namespace Fifa_Simulation.Core
             switch (input)
             {
                 case "1":
-                    RunFifaSimulation();
-                    break;
+                        RunFifaSimulation();               
+                        break;
+                    
 
                 case "2":
-                    // RunIndividualMatch();
+                    RunIndividualMatch();
                     break;
 
                 default:
@@ -60,7 +61,7 @@ namespace Fifa_Simulation.Core
             if (!Directory.Exists(folderPathSims))
                 Directory.CreateDirectory(folderPathSims);
 
-            if(!Directory.Exists(folderPathSnapshots))
+            if (!Directory.Exists(folderPathSnapshots))
                 Directory.CreateDirectory(folderPathSnapshots);
 
             while (File.Exists(Path.Combine(folderPathSims, $"{baseName} {counter}{extension}")) ||
@@ -77,13 +78,13 @@ namespace Fifa_Simulation.Core
 
             using (StreamWriter simWriter = new StreamWriter(simPath))
             {
-                    simWriter.WriteLine($"\n\n################ FULL RUN {1} ################");
+                simWriter.WriteLine($"\n\n################ FULL RUN {1} ################");
 
-                    Tournament tournament = new Tournament();
-                    SimulationSnapshot snapshot = tournament.RunThreeSimulations(simWriter, 1);
+                Tournament tournament = new Tournament();
+                SimulationSnapshot snapshot = tournament.RunThreeSimulations(simWriter, 1);
 
-                    snapshots.Add(snapshot);
-                    UpdateTeamStatsFromSnapshot(snapshot, teamStatsByName);
+                snapshots.Add(snapshot);
+                UpdateTeamStatsFromSnapshot(snapshot, teamStatsByName);
             }
 
             using (StreamWriter snapshotWriter = new StreamWriter(snapshotPath))
@@ -168,6 +169,7 @@ namespace Fifa_Simulation.Core
                 WriteTop4(writer, "Major 2 Top 4", snapshot.Major2Top4);
                 WriteTop4(writer, "Major 3 Top 4", snapshot.Major3Top4);
                 WriteTop4(writer, "Worlds Top 4", snapshot.WorldsTop4);
+                WriteWorldsQualifyList(writer, snapshot.WorldsQualifyList);
             }
         }
 
@@ -184,6 +186,21 @@ namespace Fifa_Simulation.Core
             for (int i = 0; i < teams.Count; i++)
             {
                 writer.WriteLine($"{i + 1}. {teams[i].name} [{teams[i].Region}]");
+            }
+        }
+
+        static void WriteWorldsQualifyList(StreamWriter writer, List<Team> teams)
+        {
+            writer.WriteLine("\nWorlds Qualify List:");
+            if (teams == null || teams.Count == 0)
+            {
+                writer.WriteLine("No teams qualified for Worlds.");
+                return;
+            }
+            for (int i = 0; i < teams.Count; i++)
+            {
+                var average = teams[i].majorFinishes.Average();
+                writer.WriteLine($"{i + 1}. Team Name: {teams[i].name} Team Average: {average:F2}");
             }
         }
 
@@ -209,6 +226,137 @@ namespace Fifa_Simulation.Core
                 writer.WriteLine($"  Major 3  - Wins: {team.Major3Wins}, Top 4s: {team.Major3Top4s}");
                 writer.WriteLine($"  Worlds   - Wins: {team.WorldsWins}, Top 4s: {team.WorldsTop4s}");
             }
+        }
+
+        static void RunIndividualMatch()
+        {
+            Team Classic_XI = new Team(
+                "Classic XI",
+                2250,
+                "Wildcard",
+                92,
+                92,
+                91);
+
+            Team Zlatan_FC = new Team(
+                "Zlatan FC",
+                2210,
+                "Wildcard",
+                91,
+                91,
+                91);
+
+            Team Serie_A_Historic = new Team(
+                "Serie A Historic",
+                2200,
+                "Wildcard",
+                92,
+                91,
+                89);
+
+            Team La_Liga_Historic = new Team(
+                "La Liga Historic",
+                2160,
+                "Wildcard",
+                92,
+                90,
+                88);
+
+            Team Real_Madrid_Historic = new Team(
+                "Real Madrid Historic",
+                2140,
+                "Wildcard",
+                90,
+                90,
+                87);
+
+            Team Bayern_Munich_Historic = new Team(
+                "Bayern Munich Historic",
+                2120,
+                "Wildcard",
+                90,
+                88,
+                89);
+
+            Team Bundesliga_Historic = new Team(
+                "Bundesliga Historic",
+                2100,
+                "Wildcard",
+                90,
+                88,
+                89);
+
+            Team Ligue_1_Historic = new Team(
+                "Ligue 1 Historic",
+                2090,
+                "Wildcard",
+                89,
+                89,
+                88);
+
+            Team Soccer_Aid = new Team(
+                "Soccer Aid",
+                2080,
+                "Wildcard",
+                88,
+                89,
+                89);
+
+            Team Juventus_Historic = new Team(
+                "Juventus Historic",
+                2060,
+                "Wildcard",
+                88,
+                89,
+                87);
+
+            Team Premier_League_Historic = new Team(
+                "Premier League Historic",
+                2050,
+                "Wildcard",
+                89,
+                87,
+                87);
+
+            Team Chelsea_Historic = new Team(
+                "Chelsea Historic",
+                2020,
+                "Wildcard",
+                88,
+                87,
+                86);
+
+            Team Liverpool_Historic = new Team(
+                "Liverpool Historic",
+                2010,
+                "Wildcard",
+                87,
+                87,
+                86);
+
+            /*Match match1 = new Match(Soccer_Aid, Bayern_Munich_Historic);
+            MatchResult result1 = match1.Play();
+            Console.WriteLine($"{result1}");
+
+            Match match2 = new Match(Chelsea_Historic, Bundesliga_Historic);
+            MatchResult result2 = match2.Play();
+            Console.WriteLine($"{result2}");
+
+            Match match3 = new Match(Liverpool_Historic, Premier_League_Historic);
+            MatchResult result3 = match3.Play();
+            Console.WriteLine($"{result3}");
+
+            Match match4 = new Match(Juventus_Historic, La_Liga_Historic);
+            MatchResult result4 = match4.Play();
+            Console.WriteLine($"{result4}");
+
+            Match match5 = new Match(Ligue_1_Historic, Real_Madrid_Historic);
+            MatchResult result5 = match5.Play();
+            Console.WriteLine($"{result5}");
+
+            Match match6 = new Match(Serie_A_Historic, Bundesliga_Historic);
+            MatchResult result6 = match6.Play();
+            Console.WriteLine($"{result6}"); */
         }
     }
 }

@@ -56,13 +56,14 @@ namespace Fifa_Simulation.Tournaments
                 Team a = upperBracket[i];
                 Team b = upperBracket[i + 1];
 
-                Team winner = new Match(a, b).Play();
+                MatchResult result = new Match(a, b).Play();
+                Team winner = result.Winner;
                 Team loser = winner == a ? b : a;
 
                 upperWinners.Add(winner);
                 upperLosers.Add(loser);
 
-                writer.WriteLine($"Upper Bracket: {a.name} vs {b.name} --- Winner: {winner.name}");
+                writer.WriteLine($"{a.name} vs {b.name} --- Winner: {winner.name}");
             }
 
             writer.WriteLine("\n--- LOWER BRACKET MATCHUPS ---");
@@ -73,7 +74,8 @@ namespace Fifa_Simulation.Tournaments
                 Team a = lowerBracket[i];
                 Team b = lowerBracket[i + 1];
 
-                Team winner = new Match(a, b).Play();
+                MatchResult result = new Match(a, b).Play();
+                Team winner = result.Winner;
                 lowerWinners.Add(winner);
 
                 writer.WriteLine($"Lower Bracket: {a.name} vs {b.name} --- Winner: {winner.name}");
@@ -141,7 +143,8 @@ namespace Fifa_Simulation.Tournaments
 
             while (winsA < required && winsB < required)
             {
-                Team winner = new Helpers.Match(a, b).Play();
+                MatchResult result = new Match(a, b).Play();
+                Team winner = result.Winner;
                 if (winner == a) winsA++;
                 else winsB++;
 

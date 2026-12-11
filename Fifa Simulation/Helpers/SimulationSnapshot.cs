@@ -14,5 +14,7 @@ namespace Fifa_Simulation.Helpers
         public List<Team> Major2Top4 { get; set; } = new();
         public List<Team> Major3Top4 { get; set; } = new();
         public List<Team> WorldsTop4 { get; set; } = new();
+
+        public List<Team> WorldsQualifyList { get; set; } = new();
     }
 }

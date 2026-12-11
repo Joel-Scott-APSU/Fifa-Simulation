@@ -189,7 +189,8 @@ namespace Fifa_Simulation.Tournaments
             Team finalistA = standings[0];
             Team finalistB = standings[1];
 
-            Team winner = new Match(finalistA, finalistB).Play();
+            MatchResult result = new Match(finalistA, finalistB).Play();
+            Team winner = result.Winner;
             Team loser = winner == finalistA ? finalistB : finalistA;
 
             winner.Seed = 1;
@@ -204,8 +205,6 @@ namespace Fifa_Simulation.Tournaments
                 if (team.RegionalFinishes != null && simNumber < team.RegionalFinishes.Length)
                     team.RegionalFinishes[simNumber] = team.Seed;
             }
-
-            PrintRegionalPoints(teams, regionName, writer);
         }
 
         public List<Team> RunRegionThreeTimes(
@@ -217,87 +216,11 @@ namespace Fifa_Simulation.Tournaments
             if (writer == null) throw new ArgumentNullException(nameof(writer));
             if (teams.Count == 0) throw new ArgumentException("Team list cannot be empty.", nameof(teams));
 
-            string regionName;
-            int majorSpots;
+            var regionInfo = GetRegionInfo(teams);
 
-            string firstTeam = teams[0].name;
+            string regionName = regionInfo.RegionName;
+            int majorSpots = regionInfo.MajorSpots;
 
-            switch (teams.Count)
-            {
-                case 64:
-                    regionName = "Western Europe";
-                    majorSpots = 10;
-                    break;
-
-                case 32:
-                    regionName = "Central Europe";
-                    majorSpots = 6;
-                    break;
-
-                case 16:
-                    if (firstTeam == "Inter Milan")
-                    {
-                        regionName = "Italy";
-                        majorSpots = 4;
-                    }
-                    else if (firstTeam == "Shakhtar Donetsk")
-                    {
-                        regionName = "Eastern Europe";
-                        majorSpots = 3;
-                    }
-                    else if (firstTeam == "Palmeiras")
-                    {
-                        regionName = "South America";
-                        majorSpots = 2;
-                    }
-                    else
-                    {
-                        throw new ArgumentException("Unknown 16-team region list.");
-                    }
-                    break;
-
-                case 8:
-                    if (firstTeam == "Club America")
-                    {
-                        regionName = "Americas";
-                        majorSpots = 2;
-                    }
-                    else if (firstTeam == "Kawasaki Frontale")
-                    {
-                        regionName = "East Asia";
-                        majorSpots = 1;
-                    }
-                    else if (firstTeam == "Adidas All Stars")
-                    {
-                        regionName = "Wildcard";
-                        majorSpots = 2;
-                    }
-                    else
-                    {
-                        throw new ArgumentException("Unknown 8-team region list.");
-                    }
-                    break;
-
-                case 4:
-                    if (firstTeam == "Al Hilal")
-                    {
-                        regionName = "Middle East";
-                        majorSpots = 1;
-                    }
-                    else if (firstTeam == "Al Ahly")
-                    {
-                        regionName = "Africa";
-                        majorSpots = 1;
-                    }
-                    else
-                    {
-                        throw new ArgumentException("Unknown 4-team region list.");
-                    }
-                    break;
-
-                default:
-                    throw new ArgumentException($"Unsupported region size: {teams.Count}");
-            }
 
             if (resetPoints)
                 ResetRegionPoints(teams);
@@ -328,15 +251,39 @@ namespace Fifa_Simulation.Tournaments
                 }
             }
 
-            var qualifiers = majorSpots > 0
-                ? GetQualifiedTeams(teams, majorSpots)
-                : new List<Team>();
-
-            PrintFinalRegionalStandings(teams, regionName, majorSpots, writer);
-
-            return qualifiers;
+            return GetQualifiedTeams(teams, majorSpots);
         }
 
+
+
+
+        public static (string RegionName, int MajorSpots) GetRegionInfo(List<Team> teams)
+        {
+            if (teams == null || teams.Count == 0)
+                throw new ArgumentException("Team list cannot be empty.");
+
+            string firstTeam = teams[0].name;
+
+            return teams.Count switch
+            {
+                64 => ("Western Europe", 10),
+
+                32 => ("Central Europe", 6),
+
+                16 when firstTeam == "Inter Milan" => ("Italy", 4),
+                16 when firstTeam == "Shakhtar Donetsk" => ("Eastern Europe", 3),
+                16 when firstTeam == "Palmeiras" => ("South America", 2),
+
+                8 when firstTeam == "Club America" => ("Americas", 2),
+                8 when firstTeam == "Kawasaki Frontale" => ("East Asia", 1),
+                8 when firstTeam == "Adidas All Stars" => ("Wildcard", 2),
+
+                4 when firstTeam == "Al Hilal" => ("Middle East", 1),
+                4 when firstTeam == "Al Ahly" => ("Africa", 1),
+
+                _ => throw new ArgumentException($"Unknown region. Size:{teams.Count}, FirstTeam:{firstTeam}")
+            };
+        }
         private void SimulateGroupedRegion(
             List<Team> teams,
             int simNumber,
@@ -413,7 +360,7 @@ namespace Fifa_Simulation.Tournaments
                     team.RegionalFinishes[simNumber] = team.Seed;
             }
 
-            if (simNumber != 3)
+            if (simNumber == 2)
                 PrintRegionalPoints(teams, regionName, writer);
         }
 
@@ -440,7 +387,8 @@ namespace Fifa_Simulation.Tournaments
 
         private static void PlayMatch(Team a, Team b, HeadToHead groupH2H)
         {
-            Team winner = new Match(a, b).Play();
+            MatchResult result = new Match(a, b).Play();
+            Team winner = result.Winner;
             Team loser = winner == a ? b : a;
 
             groupH2H.RecordWin(winner, loser);
@@ -502,6 +450,7 @@ namespace Fifa_Simulation.Tournaments
             if (team.RegionalFinishes == null || team.RegionalFinishes.Length == 0)
                 return Array.Empty<int>();
 
+
             return team.RegionalFinishes
                 .Select(f => f == 0 ? int.MaxValue : f)
                 .OrderBy(f => f)
@@ -520,8 +469,21 @@ namespace Fifa_Simulation.Tournaments
         }
 
         private void PrintRegionalPoints(List<Team> teams, string regionName, TextWriter writer)
-        { 
+        {
             writer.WriteLine($"\n=== {regionName.ToUpper()} REGIONAL POINTS ===");
+
+            if(regionName == "Western Europe" || regionName == "Central Europe")
+            {
+                teams = teams
+                    .Take(16)
+                    .ToList();
+            }
+            else
+            {
+                teams = teams
+                    .Take(8)
+                    .ToList();
+            }
 
             var ordered = teams
                 .OrderBy(t => t, Comparer<Team>.Create(CompareRegionalRanking))
@@ -540,8 +502,13 @@ namespace Fifa_Simulation.Tournaments
             }
         }
 
-        private void PrintFinalRegionalStandings(List<Team> teams, string regionName, int majorSpots, TextWriter writer)
+        public void PrintFinalRegionalStandings(List<Team> teams, string regionName, int majorSpots, TextWriter writer)
         {
+
+            var regionInfo = GetRegionInfo(teams);
+
+            var majorSpotsFromInfo = regionInfo.MajorSpots;
+
             writer.WriteLine($"\n==================================================");
             writer.WriteLine($"{regionName.ToUpper()} - FINAL REGIONAL STANDINGS");
             writer.WriteLine("==================================================");
@@ -550,18 +517,37 @@ namespace Fifa_Simulation.Tournaments
                 .OrderBy(t => t, Comparer<Team>.Create(CompareRegionalRanking))
                 .ToList();
 
-            for (int i = 0; i < ordered.Count; i++)
+            var displayCount = GetFinalStandingsDisplayCount(teams.Count, majorSpotsFromInfo);
+            writer.WriteLine("[Qualified]");
+
+            for (int i = 0; i < displayCount; i++)
             {
                 var t = ordered[i];
-                string marker = i < majorSpots ? "[QUALIFIED]" : "           ";
                 string finishes = t.RegionalFinishes == null
                     ? "-"
                     : string.Join(", ", t.RegionalFinishes.Select(f => f == 0 ? "-" : f.ToString()));
+                if(i == majorSpotsFromInfo)
+                    writer.WriteLine("\n--- Bubble ---");
 
                 writer.WriteLine(
-                    $"{i + 1}. {marker} {t.name}  RegionPts:{t.RegionPoints}  TotalPts:{t.TotalPoints}  Finishes:[{finishes}]"
+                    $"{i + 1}. {t.name}  RegionPts:{t.RegionPoints}"
                 );
+
+
             }
+        }
+
+        private int GetFinalStandingsDisplayCount(int teamCount, int majorSpots)
+        {
+            return teamCount switch
+            {
+                64 => majorSpots + 5,
+                32 => majorSpots + 4,
+                16 => majorSpots + 3,
+                8 => 8,
+                4 => 4,
+                _ => Math.Min(teamCount, majorSpots + 5)
+            };
         }
     }
 }

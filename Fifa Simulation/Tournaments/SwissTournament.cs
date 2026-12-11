@@ -155,7 +155,8 @@ namespace Fifa_Simulation.Tournaments
 
                 played.Add(new MatchKey(a, b));
 
-                Team winner = new Match(a, b).Play();
+                MatchResult result = new Match(a, b).Play();
+                Team winner = result.Winner;
                 Team loser = winner == a ? b : a;
 
                 a.SwissOpponents.Add(b);
@@ -248,36 +249,33 @@ namespace Fifa_Simulation.Tournaments
             writer.WriteLine("SWISS RESULTS");
             writer.WriteLine("==================================================");
 
-            writer.WriteLine("\n--- ADVANCED FROM SWISS ---");
-            foreach (var t in AdvancedTeams
-                .OrderByDescending(t => t.Wins)
-                .ThenBy(t => t.Losses)
-                .ThenBy(t => t.Seed))
-            {
-                writer.WriteLine($"{t.name} ({t.Wins}-{t.Losses})");
-            }
-
-            writer.WriteLine("\n--- ELIMINATED IN SWISS ---");
-            foreach (var t in EliminatedTeams
-                .OrderByDescending(t => t.Wins)
-                .ThenBy(t => t.Losses)
-                .ThenBy(t => t.Seed))
-            {
-                writer.WriteLine($"{t.name} ({t.Wins}-{t.Losses})");
-            }
+            PrintSwissSection(writer, "ADVANCED FROM SWISS", AdvancedTeams);
+            PrintSwissSection(writer, "ELIMINATED IN SWISS", EliminatedTeams);
 
             if (ActiveTeams.Count > 0)
+                PrintSwissSection(writer, "STILL ACTIVE / UNRESOLVED", ActiveTeams);
+        }
+
+        private void PrintSwissSection(StreamWriter writer, string title, List<Team> teams)
+        {
+            writer.WriteLine($"\n--- {title} ---");
+
+            var ordered = teams
+                .OrderByDescending(t => t.Wins)
+                .ThenBy(t => t.Losses)
+                .ThenBy(t => t.Seed)
+                .ToList();
+
+            for (int i = 0; i < ordered.Count; i++)
             {
-                writer.WriteLine("\n--- STILL ACTIVE / UNRESOLVED ---");
-                foreach (var t in ActiveTeams
-                    .OrderByDescending(t => t.Wins)
-                    .ThenBy(t => t.Losses)
-                    .ThenBy(t => t.Seed))
-                {
-                    writer.WriteLine($"{t.name} ({t.Wins}-{t.Losses})");
-                }
+                var t = ordered[i];
+
+                writer.WriteLine(
+                    $"{i + 1,2}. {t.name,-35} [{t.RegionShort}]  Record:{t.Wins}-{t.Losses}  Seed:{t.Seed,2}"
+                );
             }
         }
+        
 
         public void DisplaySwissMatchLog(StreamWriter writer)
         {

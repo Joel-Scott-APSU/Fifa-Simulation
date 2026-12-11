@@ -58,7 +58,6 @@ namespace Fifa_Simulation.Groups
                 }
 
                 writer.WriteLine($"\n=== GROUP {groupName} ===");
-                PrintGroupRoster(group, writer);
 
                 for (int i = 0; i < group.Count; i++)
                 {
@@ -92,18 +91,16 @@ namespace Fifa_Simulation.Groups
                 .ThenBy(t => incomingSeed[t])
                 .ToList();
 
-            writer.WriteLine("\n================ GROUP WINNERS RANKING ================");
+            /*writer.WriteLine("\n================ GROUP WINNERS RANKING ================");
             for (int i = 0; i < rankedWinners.Count; i++)
                 writer.WriteLine($"{i + 1}. {rankedWinners[i].name} (Incoming Seed {incomingSeed[rankedWinners[i]]})");
 
             writer.WriteLine("\n================ GROUP RUNNERS-UP RANKING ================");
             for (int i = 0; i < rankedRunners.Count; i++)
                 writer.WriteLine($"{i + 1}. {rankedRunners[i].name} (Incoming Seed {incomingSeed[rankedRunners[i]]})");
-
+            */
             foreach (var team in advancingTeams)
                 team.resetRecord();
-
-            writer.WriteLine("\n================ 16-TEAM SINGLE ELIM STAGE ================");
 
             // Locked bracket path:
             // A1 vs H2, B1 vs G2, C1 vs F2, D1 vs E2, E1 vs D2, F1 vs C2, G1 vs B2, H1 vs A2
@@ -199,11 +196,12 @@ namespace Fifa_Simulation.Groups
 
         private static void PlaySingleMatch(Team a, Team b, TextWriter writer, HeadToHead h2h)
         {
-            Team winner = new Match(a, b).Play();
+            MatchResult result = new Match(a, b).Play();
+            Team winner = result.Winner;
             Team loser = winner == a ? b : a;
 
             h2h.RecordWin(winner, loser);
-            writer.WriteLine($"{a.name} vs {b.name} --- {winner.name}");
+            //writer.WriteLine($"{a.name} vs {b.name} --- {winner.name}");
         }
 
         private static List<Team> GetStandingsWithH2H(List<Team> group, HeadToHead h2h)
@@ -237,12 +235,12 @@ namespace Fifa_Simulation.Groups
 
         private static void PrintStandings(string groupName, List<Team> standings, TextWriter writer)
         {
-            writer.WriteLine($"\n--- GROUP {groupName} STANDINGS (W -> H2H -> Seed) ---");
+            writer.WriteLine($"\n--- GROUP {groupName} STANDINGS ---");
 
             for (int i = 0; i < standings.Count; i++)
             {
                 var team = standings[i];
-                writer.WriteLine($"{i + 1}. {team.name,-25}  W:{team.Wins}  L:{team.Losses}  Seed:{team.Seed}");
+                writer.WriteLine($"{i + 1}. {team.name,-25}  W:{team.Wins}  L:{team.Losses}");
             }
         }
 

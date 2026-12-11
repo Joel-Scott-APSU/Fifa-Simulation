@@ -15,7 +15,18 @@ namespace Fifa_Simulation.Tournaments
         private List<Team> Major3Top4 = new();
         private List<Team> WorldsTop4 = new();
         private List<Team> averageMajorFinish = new();
-        public Tournament() { }
+
+        private List<Team> majorWinners = new();
+
+        //private List<Team> 
+        public Tournament() 
+        { 
+            List<Team> allteams = TeamFactory.GetAllTeams(); 
+            foreach (Team team in allteams)
+            {
+                team.ResetTotalPoints();
+            }
+        }
 
         public SimulationSnapshot RunThreeSimulations(StreamWriter writer, int simulationNumber)
         {
@@ -65,8 +76,9 @@ namespace Fifa_Simulation.Tournaments
                     {
                         previousMajorFinalOrder[i].majorFinishes[0] = i + 1;
                     }
+                    majorWinners.Add(previousMajorFinalOrder[0]);
 
-                    for(int i = 0; i < 4; i++)
+                    for (int i = 0; i < 4; i++)
                     {
                         Major1Top4.Add(previousMajorFinalOrder[i]);
                     }
@@ -78,7 +90,9 @@ namespace Fifa_Simulation.Tournaments
                     {
                         previousMajorFinalOrder[i].majorFinishes[1] = i + 1;
                     }
-                    for(int i = 0; i < 4; i++)
+                    majorWinners.Add(previousMajorFinalOrder[0]);
+
+                    for (int i = 0; i < 4; i++)
                     {
                         Major2Top4.Add(previousMajorFinalOrder[i]);
                     }
@@ -90,7 +104,9 @@ namespace Fifa_Simulation.Tournaments
                     {
                         previousMajorFinalOrder[i].majorFinishes[2] = i + 1;
                     }
-                    for(int i = 0; i < 4; i++)
+                    majorWinners.Add(previousMajorFinalOrder[0]);
+
+                    for (int i = 0; i < 4; i++)
                     {
                         Major3Top4.Add(previousMajorFinalOrder[i]);
                     }
@@ -120,7 +136,8 @@ namespace Fifa_Simulation.Tournaments
                 Major1Top4 = Major1Top4,
                 Major2Top4 = Major2Top4,
                 Major3Top4 = Major3Top4,
-                WorldsTop4 = WorldsTop4
+                WorldsTop4 = WorldsTop4,
+                WorldsQualifyList = worldsTeams
             };
         }
 
@@ -139,20 +156,64 @@ namespace Fifa_Simulation.Tournaments
             var africaTeams = TeamFactory.GetAfricaTeams();
             var wildcardTeams = TeamFactory.GetWildcardTeams();
 
+            var regionalResults = new List<RegionalResult>();
+
+            void RunRegion(List<Team> teams)
+            {
+                var info = Regional_Sims.GetRegionInfo(teams);
+
+                var qualifiers = sims.RunRegionThreeTimes(teams, writer, resetPoints: true);
+
+                regionalResults.Add(new RegionalResult
+                {
+                    RegionName = info.RegionName,
+                    MajorSpots = info.MajorSpots,
+                    Teams = teams,
+                    Qualifiers = qualifiers
+                });
+            }
+
+            RunRegion(westernEuropeTeams);
+            RunRegion(centralEuropeTeams);
+            RunRegion(italyTeams);
+            RunRegion(easternEuropeTeams);
+            RunRegion(southAmericaTeams);
+            RunRegion(americasTeams);
+            RunRegion(eastAsiaTeams);
+            RunRegion(middleEastTeams);
+            RunRegion(africaTeams);
+            RunRegion(wildcardTeams);
+
+            writer.WriteLine("\n==================================================");
+            writer.WriteLine("FINAL REGIONAL STANDINGS - ALL REGIONS");
+            writer.WriteLine("==================================================");
+
+            foreach (var result in regionalResults)
+            {
+                sims.PrintFinalRegionalStandings(
+                    result.Teams,
+                    result.RegionName,
+                    result.MajorSpots,
+                    writer
+                );
+            }
+
             return new RegionalQualifierSet
             {
-                WesternEurope = sims.RunRegionThreeTimes(westernEuropeTeams, writer, true),
-                CentralEurope = sims.RunRegionThreeTimes(centralEuropeTeams, writer, true),
-                Italy = sims.RunRegionThreeTimes(italyTeams, writer, true),
-                EasternEurope = sims.RunRegionThreeTimes(easternEuropeTeams, writer, true),
-                SouthAmerica = sims.RunRegionThreeTimes(southAmericaTeams, writer, true),
-                Americas = sims.RunRegionThreeTimes(americasTeams, writer, true),
-                EastAsia = sims.RunRegionThreeTimes(eastAsiaTeams, writer, true),
-                MiddleEast = sims.RunRegionThreeTimes(middleEastTeams, writer, true),
-                Africa = sims.RunRegionThreeTimes(africaTeams, writer, true),
-                Wildcard = sims.RunRegionThreeTimes(wildcardTeams, writer, true)
+                WesternEurope = regionalResults.First(r => r.RegionName == "Western Europe").Qualifiers,
+                CentralEurope = regionalResults.First(r => r.RegionName == "Central Europe").Qualifiers,
+                Italy = regionalResults.First(r => r.RegionName == "Italy").Qualifiers,
+                EasternEurope = regionalResults.First(r => r.RegionName == "Eastern Europe").Qualifiers,
+                SouthAmerica = regionalResults.First(r => r.RegionName == "South America").Qualifiers,
+                Americas = regionalResults.First(r => r.RegionName == "Americas").Qualifiers,
+                EastAsia = regionalResults.First(r => r.RegionName == "East Asia").Qualifiers,
+                MiddleEast = regionalResults.First(r => r.RegionName == "Middle East").Qualifiers,
+                Africa = regionalResults.First(r => r.RegionName == "Africa").Qualifiers,
+                Wildcard = regionalResults.First(r => r.RegionName == "Wildcard").Qualifiers
             };
         }
+    
+        
 
         private List<Team> RunSwissSingleElimMajor(List<Team> majorTeams, StreamWriter writer, int majorNumber)
         {
@@ -256,7 +317,11 @@ namespace Fifa_Simulation.Tournaments
             writer.WriteLine("==================================================");
 
             for (int i = 0; i < seeds.Count; i++)
-                writer.WriteLine($"{i + 1}. {seeds[i].name} [{seeds[i].Region} {seeds[i].RegionPoints}]");
+            {
+                writer.WriteLine(
+                    $"{i + 1,2}. {seeds[i].name,-35} [{seeds[i].RegionShort}] {seeds[i].RegionPoints,3}  Finishes:[{string.Join(", ", seeds[i].RegionalFinishes)}]"
+                );
+            }
         }
 
         private void PrintFinalMajorOrder(List<Team> finalOrder, StreamWriter writer, int majorNumber)
@@ -266,7 +331,9 @@ namespace Fifa_Simulation.Tournaments
             writer.WriteLine("==================================================");
 
             for (int i = 0; i < finalOrder.Count; i++)
-                writer.WriteLine($"{i + 1}. {finalOrder[i].name} [{finalOrder[i].Region}]");
+                writer.WriteLine(
+                    $"{i + 1,2}. {finalOrder[i].name,-35} [{finalOrder[i].RegionShort}]"
+                );
         }
 
         public List<Team> PrintGlobalStandings(List<Team> allTeams, StreamWriter writer)
@@ -317,45 +384,33 @@ namespace Fifa_Simulation.Tournaments
             var worldsTeams = new List<Team>();
             var qualifiedNames = new HashSet<string>();
 
-            var guaranteedSlots = new Dictionary<string, int>
-    {
-        { "Western Europe", 4 },
-        { "Central Europe", 2 },
-        { "Italy", 2 },
-        { "Eastern Europe", 1 },
-        { "South America", 1 }
-    };
-
-            // Step 1: guaranteed regional qualifiers
-            foreach (var slot in guaranteedSlots)
+            var topSeeds = majorWinners
+                .Take(3)
+                .DistinctBy(t => t.name)
+                .OrderBy(t => GetAverageMajorFinish(t))
+                .ThenByDescending(t => t.TotalPoints)
+                .ThenByDescending(t => t.elo)
+                .ToList();
+            
+            foreach(var team in topSeeds)
             {
-                string region = slot.Key;
-                int count = slot.Value;
-
-                var regionalTeams = allTeams
-                    .Where(t => NormalizeRegion(t.Region) == region)
-                    .OrderByDescending(t => t.TotalPoints)
-                    .ThenByDescending(t => t.elo)
-                    .Take(count)
-                    .ToList();
-
-                foreach (var team in regionalTeams)
-                {
-                    if (qualifiedNames.Add(team.name))
-                        worldsTeams.Add(team);
-                }
-         
+                worldsTeams.Add(team);
+                qualifiedNames.Add(team.name);
             }
 
-
-
+            int allocatedSpots = topSeeds.Count;
+            int remainingSpots = 16 - allocatedSpots;
             // Step 2: fill last 6 at-large spots by TotalPoints
             var atLargeTeams = allTeams
                 .Where(t => !qualifiedNames.Contains(t.name))
                 .OrderBy(t => GetAverageMajorFinish(t))
                 .ThenByDescending(t => t.TotalPoints)
                 .ThenByDescending(t => t.elo)
-                .Take(6)
+                .Take(remainingSpots)
+                .ToList();
+
+            var allTeamPoints = allTeams
+                .OrderBy(t => GetAverageMajorFinish(t))
                 .ToList();
 
             foreach (var team in atLargeTeams)
@@ -368,20 +423,13 @@ namespace Fifa_Simulation.Tournaments
                 throw new InvalidOperationException($"Expected 16 Worlds teams, got {worldsTeams.Count}.");
 
             // Step 3: seed by average major finish (lower is better)
-            worldsTeams = worldsTeams
-                .OrderBy(t => GetAverageMajorFinish(t))
-                .ThenByDescending(t => t.TotalPoints)
-                .ThenByDescending(t => t.elo)
-                .ToList();
 
             for (int i = 0; i < worldsTeams.Count; i++)
                 worldsTeams[i].Seed = i + 1;
 
             writer.WriteLine("\n==================================================");
             writer.WriteLine("WORLDS QUALIFIERS + SEEDS");
-            writer.WriteLine("Guaranteed: WE 4 | CE 2 | IT 2 | EE 1 | SA 1");
-            writer.WriteLine("At-Large: 6 by TotalPoints");
-            writer.WriteLine("Seeds: Average Major Finish -> TotalPoints -> Elo");
+            writer.WriteLine("Seeds: Major Winners -> Avg Major Finish -> TotalPoints -> Elo");
             writer.WriteLine("==================================================");
 
             for (int i = 0; i < worldsTeams.Count; i++)
@@ -390,7 +438,8 @@ namespace Fifa_Simulation.Tournaments
                 double avgFinish = GetAverageMajorFinish(team);
 
                 writer.WriteLine(
-                    $"{team.Seed,2}. {team.name,-25}  AvgFinish:{avgFinish,5:F2}  PTS:{team.TotalPoints,5}  Elo:{team.elo,4}  Region:{team.Region}");
+                    $"{team.Seed,2}. {team.name,-32} [{team.RegionShort}]  Majors:[{string.Join(", ", team.majorFinishes),-10}]  Avg:{avgFinish,5:F2}  PTS:{team.TotalPoints,3}  Elo:{team.elo,4}"
+                );
             }
 
             writer.Flush();
@@ -429,6 +478,14 @@ namespace Fifa_Simulation.Tournaments
             public List<Team> MiddleEast { get; set; }
             public List<Team> Africa { get; set; }
             public List<Team> Wildcard { get; set; }
+        }
+
+        private class RegionalResult
+        {
+            public string RegionName { get; set; }
+            public int MajorSpots { get; set; }
+            public List<Team> Teams { get; set; }
+            public List<Team> Qualifiers { get; set; }
         }
     }
 }

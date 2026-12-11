@@ -25,8 +25,12 @@ namespace Fifa_Simulation.Teams
         public int[] RegionalFinishes { get; set; }
         public int PreviousMajorFinish { get; set; } = 999;
 
+        public int Attack { get; set; }
+        public int Midfield { get; set; }
+        public int Defense { get; set; }
+
         public string Region { get; set; }
-        public List<int> majorFinishes = new List<int> { 33, 33, 33};
+        public List<int> majorFinishes = new List<int> { 44, 44, 44};
         public Team(string name, int elo, string region)
         {
             this.name = name;
@@ -39,6 +43,26 @@ namespace Fifa_Simulation.Teams
             MatchCounter = 0;
             RegionalFinishes = new int[3];
             Region = region;
+
+            Attack = 0;
+            Midfield = 0;
+            Defense = 0;
+        }
+
+        public Team(
+            string Name, 
+            int elo,
+            string region,
+            int attack,
+            int midfield,
+            int defense)
+        {
+            name = Name;
+            this.elo = elo;
+            Region = region;
+            Attack = attack;
+            Midfield = midfield;
+            Defense = defense;
         }
 
         public void resetRecord()
@@ -46,6 +70,34 @@ namespace Fifa_Simulation.Teams
             Wins = 0;
             Losses = 0;
             MatchCounter = 0;
+        }
+
+        public void ResetTotalPoints()
+        {
+            TotalPoints = 0;
+            RegionPoints = 0;
+            majorFinishes = new List<int> { 44, 44, 44 };
+        }
+
+        public string RegionShort
+        {
+            get
+            {
+                return Region switch
+                {
+                    "Western Europe" => "WE",
+                    "Central Europe" => "CE",
+                    "Italy" => "IT",
+                    "Eastern Europe" => "EE",
+                    "South America" => "SA",
+                    "Americas" => "AM",
+                    "East Asia" => "EA",
+                    "Middle East" => "ME",
+                    "Africa" => "AF",
+                    "Wildcard" => "WC",
+                    _ => Region
+                };
+            }
         }
     }
 }

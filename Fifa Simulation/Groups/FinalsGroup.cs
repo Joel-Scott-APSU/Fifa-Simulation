@@ -40,12 +40,13 @@ public class FinalsGroup
     {
         for (int i = 0; i < 2; i++)
         {
-            Team winner = new Match(a, b).Play();
+            MatchResult result = new Match(a, b).Play();
+            Team winner = result.Winner;
             Team loser = winner == a ? b : a;
 
             h2h.RecordWin(winner, loser);
 
-            writer.WriteLine($"{a.name} vs {b.name} --- {winner.name}");
+            //writer.WriteLine($"{a.name} vs {b.name} --- {winner.name}");
         }
     }
 

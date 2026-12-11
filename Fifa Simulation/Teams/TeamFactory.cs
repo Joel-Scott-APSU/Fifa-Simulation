@@ -207,7 +207,7 @@ namespace Fifa_Simulation.Teams
             new Team("LAFC", 1760, "Americas"),
             new Team("Seattle Sounders", 1750, "Americas"),
             new Team("LA Galaxy", 1730, "Americas"),
-            new Team("New England Revolution", 2180, "Americas"),
+            new Team("Nashville SC", 2200, "Americas"),
             new Team("Inter Miami", 2150, "Americas")
         };
 

@@ -162,11 +162,13 @@ namespace Fifa_Simulation.Tournaments
                 Team a = teams[i];
                 Team b = teams[i + 1];
 
-                Team winner = new Match(a, b).Play();
+                MatchResult result = new Match(a, b).Play();
+                Team winner = result.Winner;
                 Team loser = winner == a ? b : a;
 
-                writer.WriteLine($"{a.name} vs {b.name} --- Winner: {winner.name}");
-
+                writer.WriteLine(
+                    $"{a.name,-30} vs {b.name,-30} Winner: {winner.name}"
+                );
                 winners.Add(winner);
                 losers.Add(loser);
             }
@@ -193,11 +195,13 @@ namespace Fifa_Simulation.Tournaments
                 Team a = leftSide[i];
                 Team b = rightSide[i];
 
-                Team winner = new Match(a, b).Play();
+                MatchResult result = new Match(a, b).Play();
+                Team winner = result.Winner;
                 Team loser = winner == a ? b : a;
 
-                writer.WriteLine($"{a.name} vs {b.name} --- Winner: {winner.name}");
-
+                writer.WriteLine(
+                    $"{a.name,-30} vs {b.name,-30} Winner: {winner.name}"
+                );
                 winners.Add(winner);
                 losers.Add(loser);
             }
@@ -207,20 +211,30 @@ namespace Fifa_Simulation.Tournaments
 
         private Team PlayGrandFinal(Team ubChampion, Team lbChampion, StreamWriter writer)
         {
-            writer.WriteLine("\nGRAND FINAL\n---------------------------------");
+            writer.WriteLine("\nGRAND FINAL");
+            writer.WriteLine("---------------------------------");
 
-            Team firstWinner = new Match(ubChampion, lbChampion).Play();
-            writer.WriteLine($"{ubChampion.name} (UB) vs {lbChampion.name} (LB) --- Winner: {firstWinner.name}");
+            MatchResult result = new Match(ubChampion, lbChampion).Play();
+            Team firstWinner = result.Winner;
+
+            writer.WriteLine(
+                $"{ubChampion.name,-35} [UB] vs {lbChampion.name,-35} [LB]  Winner: {firstWinner.name}"
+            );
 
             Team champion = firstWinner;
 
             // LB champion must beat UB champion twice
             if (firstWinner == lbChampion)
             {
-                writer.WriteLine("\nBRACKET RESET\n---------------------------------");
+                writer.WriteLine("\nBRACKET RESET");
+                writer.WriteLine("---------------------------------");
 
-                Team resetWinner = new Match(ubChampion, lbChampion).Play();
-                writer.WriteLine($"{ubChampion.name} vs {lbChampion.name} --- Winner: {resetWinner.name}");
+                MatchResult resetResult = new Match(ubChampion, lbChampion).Play();
+                Team resetWinner = resetResult.Winner;
+
+                writer.WriteLine(
+                    $"{ubChampion.name,-35}      vs {lbChampion.name,-35}       Winner: {resetWinner.name}"
+                );
 
                 champion = resetWinner;
             }
