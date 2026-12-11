@@ -50,10 +50,8 @@ namespace Fifa_Simulation.Tournaments
                         regionalQualifiers.EasternEurope,
                         regionalQualifiers.SouthAmerica,
                         regionalQualifiers.Americas,
-                        regionalQualifiers.EastAsia,
-                        regionalQualifiers.MiddleEast,
-                        regionalQualifiers.Africa,
-                        regionalQualifiers.Wildcard)
+                        regionalQualifiers.ROW,
+                        regionalQualifiers.MEA)
                     : MajorSeeder.SeedMajorFromPreviousResults(
                         previousMajorFinalOrder,
                         regionalQualifiers.WesternEurope,
@@ -62,10 +60,8 @@ namespace Fifa_Simulation.Tournaments
                         regionalQualifiers.EasternEurope,
                         regionalQualifiers.SouthAmerica,
                         regionalQualifiers.Americas,
-                        regionalQualifiers.EastAsia,
-                        regionalQualifiers.MiddleEast,
-                        regionalQualifiers.Africa,
-                        regionalQualifiers.Wildcard);
+                        regionalQualifiers.ROW,
+                        regionalQualifiers.MEA);
 
                 PrintMajorSeeds(majorTeams, writer, sim + 1);
 
@@ -151,10 +147,9 @@ namespace Fifa_Simulation.Tournaments
             var easternEuropeTeams = TeamFactory.GetEasternEuropeTeams();
             var southAmericaTeams = TeamFactory.GetSouthAmericaTeams();
             var americasTeams = TeamFactory.GetAmericasTeams();
-            var eastAsiaTeams = TeamFactory.GetEastAsiaTeams();
-            var middleEastTeams = TeamFactory.GetMiddleEastTeams();
-            var africaTeams = TeamFactory.GetAfricaTeams();
-            var wildcardTeams = TeamFactory.GetWildcardTeams();
+            var MEAteams = TeamFactory.GetMEATeams();
+            var ROWteams = TeamFactory.GetROWTeams();
+
 
             var regionalResults = new List<RegionalResult>();
 
@@ -179,10 +174,8 @@ namespace Fifa_Simulation.Tournaments
             RunRegion(easternEuropeTeams);
             RunRegion(southAmericaTeams);
             RunRegion(americasTeams);
-            RunRegion(eastAsiaTeams);
-            RunRegion(middleEastTeams);
-            RunRegion(africaTeams);
-            RunRegion(wildcardTeams);
+            RunRegion(MEAteams);
+            RunRegion(ROWteams);
 
             writer.WriteLine("\n==================================================");
             writer.WriteLine("FINAL REGIONAL STANDINGS - ALL REGIONS");
@@ -206,15 +199,13 @@ namespace Fifa_Simulation.Tournaments
                 EasternEurope = regionalResults.First(r => r.RegionName == "Eastern Europe").Qualifiers,
                 SouthAmerica = regionalResults.First(r => r.RegionName == "South America").Qualifiers,
                 Americas = regionalResults.First(r => r.RegionName == "Americas").Qualifiers,
-                EastAsia = regionalResults.First(r => r.RegionName == "East Asia").Qualifiers,
-                MiddleEast = regionalResults.First(r => r.RegionName == "Middle East").Qualifiers,
+                ROW = regionalResults.First(r => r.RegionName == "ROW").Qualifiers,
+                MEA = regionalResults.First(r => r.RegionName == "MEA").Qualifiers,
                 Africa = regionalResults.First(r => r.RegionName == "Africa").Qualifiers,
                 Wildcard = regionalResults.First(r => r.RegionName == "Wildcard").Qualifiers
             };
         }
     
-        
-
         private List<Team> RunSwissSingleElimMajor(List<Team> majorTeams, StreamWriter writer, int majorNumber)
         {
             writer.WriteLine("\n==================================================");

@@ -106,14 +106,14 @@ namespace Fifa_Simulation.Groups
             // A1 vs H2, B1 vs G2, C1 vs F2, D1 vs E2, E1 vs D2, F1 vs C2, G1 vs B2, H1 vs A2
             var r16Slots = new List<Team>
             {
-                groupWinners[0], groupRunners[7],
-                groupWinners[1], groupRunners[6],
-                groupWinners[2], groupRunners[5],
-                groupWinners[3], groupRunners[4],
-                groupWinners[4], groupRunners[3],
-                groupWinners[5], groupRunners[2],
-                groupWinners[6], groupRunners[1],
-                groupWinners[7], groupRunners[0]
+                groupWinners[0], groupRunners[0],
+                groupWinners[1], groupRunners[1],
+                groupWinners[2], groupRunners[2],
+                groupWinners[3], groupRunners[3],
+                groupWinners[4], groupRunners[4],
+                groupWinners[5], groupRunners[5],
+                groupWinners[6], groupRunners[6],
+                groupWinners[7], groupRunners[7]
             };
 
             for (int i = 0; i < r16Slots.Count; i++)

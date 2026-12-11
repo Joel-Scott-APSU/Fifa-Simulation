@@ -46,15 +46,18 @@ namespace Fifa_Simulation.Tournaments
                 lowerBracket.Add(g.Teams[1]);
             }
 
+            var upperBracketFlipped = upperBracket.Take(1).Concat(upperBracket.Skip(1).Reverse()).ToList();
+
+
             writer.WriteLine("\n--- UPPER BRACKET MATCHUPS ---");
 
             var upperWinners = new List<Team>();
             var upperLosers = new List<Team>();
 
-            for (int i = 0; i < upperBracket.Count; i += 2)
+            for (int i = 0; i < upperBracket.Count; i+= 2)
             {
-                Team a = upperBracket[i];
-                Team b = upperBracket[i + 1];
+                Team a = upperBracketFlipped[i];
+                Team b = upperBracketFlipped[i + 1];
 
                 MatchResult result = new Match(a, b).Play();
                 Team winner = result.Winner;

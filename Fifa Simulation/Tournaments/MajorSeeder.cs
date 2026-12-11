@@ -14,10 +14,8 @@ namespace Fifa_Simulation.Tournaments
             List<Team> easternEurope,
             List<Team> southAmerica,
             List<Team> americas,
-            List<Team> eastAsia,
-            List<Team> middleEast,
-            List<Team> africa,
-            List<Team> wildcard)
+            List<Team> ROW,
+            List<Team> MEA)
         {
             if (westernEurope == null) throw new ArgumentNullException(nameof(westernEurope));
             if (centralEurope == null) throw new ArgumentNullException(nameof(centralEurope));
@@ -25,10 +23,8 @@ namespace Fifa_Simulation.Tournaments
             if (easternEurope == null) throw new ArgumentNullException(nameof(easternEurope));
             if (southAmerica == null) throw new ArgumentNullException(nameof(southAmerica));
             if (americas == null) throw new ArgumentNullException(nameof(americas));
-            if (eastAsia == null) throw new ArgumentNullException(nameof(eastAsia));
-            if (middleEast == null) throw new ArgumentNullException(nameof(middleEast));
-            if (africa == null) throw new ArgumentNullException(nameof(africa));
-            if (wildcard == null) throw new ArgumentNullException(nameof(wildcard));
+            if (ROW == null) throw new ArgumentNullException(nameof(ROW));
+            if (MEA == null) throw new ArgumentNullException(nameof(MEA));
 
             if (westernEurope.Count < 10) throw new ArgumentException("Western Europe must have at least 10 qualified teams.");
             if (centralEurope.Count < 6) throw new ArgumentException("Central Europe must have at least 6 qualified teams.");
@@ -36,10 +32,8 @@ namespace Fifa_Simulation.Tournaments
             if (easternEurope.Count < 3) throw new ArgumentException("Eastern Europe must have at least 3 qualified teams.");
             if (southAmerica.Count < 2) throw new ArgumentException("South America must have at least 2 qualified teams.");
             if (americas.Count < 2) throw new ArgumentException("Americas must have at least 2 qualified teams.");
-            if (eastAsia.Count < 1) throw new ArgumentException("East Asia must have at least 1 qualified team.");
-            if (middleEast.Count < 1) throw new ArgumentException("Middle East must have at least 1 qualified team.");
-            if (africa.Count < 1) throw new ArgumentException("Africa must have at least 1 qualified team.");
-            if (wildcard.Count < 2) throw new ArgumentException("Wildcard must have at least 2 qualified teams.");
+            if (ROW.Count < 2) throw new ArgumentException("ROW must have at least 2 qualified teams.");
+            if (MEA.Count < 1) throw new ArgumentException("MEA must have at least 1 qualified team.");
 
             var seeds = new List<Team>
             {
@@ -59,7 +53,7 @@ namespace Fifa_Simulation.Tournaments
                 americas[1],
                 westernEurope[4],
                 easternEurope[1],
-                wildcard[0],
+                ROW[0],
 
                 italy[2],
                 westernEurope[5],
@@ -67,14 +61,14 @@ namespace Fifa_Simulation.Tournaments
                 easternEurope[2],
                 westernEurope[6],
                 italy[3],
-                eastAsia[0],
-                wildcard[1],
+                ROW[0],
+                ROW[1],
 
                 westernEurope[7],
                 centralEurope[3],
-                middleEast[0],
+                MEA[0],
                 westernEurope[8],
-                africa[0],
+                MEA[0],
                 centralEurope[4],
                 westernEurope[9],
                 centralEurope[5]
@@ -94,10 +88,8 @@ namespace Fifa_Simulation.Tournaments
             List<Team> easternEurope,
             List<Team> southAmerica,
             List<Team> americas,
-            List<Team> eastAsia,
-            List<Team> middleEast,
-            List<Team> africa,
-            List<Team> wildcard)
+            List<Team> ROW,
+            List<Team> MEA)
         {
             if (previousMajorFinalOrder == null) throw new ArgumentNullException(nameof(previousMajorFinalOrder));
             if (previousMajorFinalOrder.Count != 32)
@@ -111,10 +103,8 @@ namespace Fifa_Simulation.Tournaments
                 ["Eastern Europe"] = easternEurope ?? throw new ArgumentNullException(nameof(easternEurope)),
                 ["South America"] = southAmerica ?? throw new ArgumentNullException(nameof(southAmerica)),
                 ["Americas"] = americas ?? throw new ArgumentNullException(nameof(americas)),
-                ["East Asia"] = eastAsia ?? throw new ArgumentNullException(nameof(eastAsia)),
-                ["Middle East"] = middleEast ?? throw new ArgumentNullException(nameof(middleEast)),
-                ["Africa"] = africa ?? throw new ArgumentNullException(nameof(africa)),
-                ["Wildcard"] = wildcard ?? throw new ArgumentNullException(nameof(wildcard))
+                ["ROW"] = ROW ?? throw new ArgumentNullException(nameof(ROW)),
+                ["MEA"] = MEA ?? throw new ArgumentNullException(nameof(MEA))
             };
 
             var regionUsage = qualifiersByRegion.Keys.ToDictionary(k => k, _ => 0, StringComparer.OrdinalIgnoreCase);

@@ -11,10 +11,8 @@ namespace Fifa_Simulation.Teams
         public static List<Team> GetEasternEuropeTeams() => EasternEuropeTeams;
         public static List<Team> GetSouthAmericaTeams() => SouthAmericaTeams;
         public static List<Team> GetAmericasTeams() => AmericasTeams;
-        public static List<Team> GetEastAsiaTeams() => EastAsiaTeams;
-        public static List<Team> GetMiddleEastTeams() => MiddleEastTeams;
-        public static List<Team> GetAfricaTeams() => AfricaTeams;
-        public static List<Team> GetWildcardTeams() => WildcardTeams;
+        public static List<Team> GetMEATeams() => MiddleEastAndAfricaTeams;
+        public static List<Team> GetROWTeams() => RestOfWorldTeams;
 
         // WESTERN EUROPE (64)
         private static readonly List<Team> WesternEuropeTeams = new()
@@ -198,61 +196,61 @@ namespace Fifa_Simulation.Teams
             new Team("LDU Quito", 1750, "South America")
         };
 
-        // AMERICAS (8)
+        // AMERICAS (16)
         private static readonly List<Team> AmericasTeams = new()
         {
+            new Team("Nashville SC", 2200, "Americas"),
+            new Team("Inter Miami", 2150, "Americas"),
             new Team("Club America", 1840, "Americas"),
             new Team("Monterrey", 1830, "Americas"),
             new Team("Tigres UANL", 1820, "Americas"),
+            new Team("Cruz Azul", 1815, "Americas"),
+            new Team("Toluca", 1805, "Americas"),
+            new Team("Pachuca", 1795, "Americas"),
+
+            new Team("Chivas Guadalajara", 1785, "Americas"),
+            new Team("Columbus Crew", 1775, "Americas"),
             new Team("LAFC", 1760, "Americas"),
+            new Team("FC Cincinnati", 1755, "Americas"),
             new Team("Seattle Sounders", 1750, "Americas"),
+            new Team("Philadelphia Union", 1740, "Americas"),
             new Team("LA Galaxy", 1730, "Americas"),
-            new Team("Nashville SC", 2200, "Americas"),
-            new Team("Inter Miami", 2150, "Americas")
+            new Team("New York Red Bulls", 1720, "Americas")
         };
 
-        // EAST ASIA (8)
-        private static readonly List<Team> EastAsiaTeams = new()
+        // Rest of World (16) (East Asia, Wildcard)
+        private static readonly List<Team> RestOfWorldTeams = new()
         {
-            new Team("Kawasaki Frontale", 1740, "East Asia"),
-            new Team("Urawa Red Diamonds", 1730, "East Asia"),
-            new Team("Kashima Antlers", 1720, "East Asia"),
-            new Team("Yokohama F Marinos", 1710, "East Asia"),
-            new Team("Jeonbuk Hyundai Motors", 1700, "East Asia"),
-            new Team("Ulsan Hyundai", 1690, "East Asia"),
-            new Team("Shanghai Port", 1670, "East Asia"),
-            new Team("Shandong Taishan", 1660, "East Asia")
+            new Team("Adidas All Stars", 2100, "Rest of World"),
+            new Team("Soccer Aid", 2180, "Rest of World"),
+            new Team("Galatasaray", 1830, "Rest of World"),
+            new Team("Fenerbahce", 1820, "Rest of World"),
+            new Team("Besiktas", 1780, "Rest of World"),
+            new Team("Olympiacos", 1810, "Rest of World"),
+            new Team("Panathinaikos", 1750, "Rest of World"),
+            new Team("Maccabi Haifa", 1730, "Rest of World"),
+
+            new Team("Kawasaki Frontale", 1740, "Rest of World"),
+            new Team("Urawa Red Diamonds", 1730, "Rest of World"),
+            new Team("Kashima Antlers", 1720, "Rest of World"),
+            new Team("Yokohama F Marinos", 1710, "Rest of World"),
+            new Team("Jeonbuk Hyundai Motors", 1700, "Rest of World"),
+            new Team("Ulsan Hyundai", 1690, "Rest of World"),
+            new Team("Shanghai Port", 1670, "Rest of World"),
+            new Team("Shandong Taishan", 1660, "Rest of World")
         };
 
-        // MIDDLE EAST (4)
-        private static readonly List<Team> MiddleEastTeams = new()
+        // MEA (Middle East & Africa) (8)
+        private static readonly List<Team> MiddleEastAndAfricaTeams = new()
         {
-            new Team("Al Hilal", 1780, "Middle East"),
-            new Team("Al Nassr", 1750, "Middle East"),
-            new Team("Al Ahli", 1730, "Middle East"),
-            new Team("Al Sadd", 1710, "Middle East")
-        };
-
-        // AFRICA (4)
-        private static readonly List<Team> AfricaTeams = new()
-        {
-            new Team("Al Ahly", 1770, "Africa"),
-            new Team("Wydad Casablanca", 1740, "Africa"),
-            new Team("Esperance Tunis", 1730, "Africa"),
-            new Team("Zamalek", 1720, "Africa")
-        };
-
-        // WILDCARD (8)
-        private static readonly List<Team> WildcardTeams = new()
-        {
-            new Team("Adidas All Stars", 2100, "Wildcard"),
-            new Team("Soccer Aid", 2180, "Wildcard"),
-            new Team("Galatasaray", 1830, "Wildcard"),
-            new Team("Fenerbahce", 1820, "Wildcard"),
-            new Team("Besiktas", 1780, "Wildcard"),
-            new Team("Olympiacos", 1810, "Wildcard"),
-            new Team("Panathinaikos", 1750, "Wildcard"),
-            new Team("Maccabi Haifa", 1730, "Wildcard")
+            new Team("Al Hilal", 1780, "Middle East & Africa"),
+            new Team("Al Nassr", 1750, "Middle East & Africa"),
+            new Team("Al Ahli", 1730, "Middle East & Africa"),
+            new Team("Al Sadd", 1710, "Middle East & Africa"),
+            new Team("Al Ahly", 1770, "Middle East & Africa"),
+            new Team("Wydad Casablanca", 1740, "Middle East & Africa"),
+            new Team("Esperance Tunis", 1730, "Middle East & Africa"),
+            new Team("Zamalek", 1720, "Middle East & Africa")
         };
 
         public static List<Team> GetAllTeams()
@@ -265,10 +263,8 @@ namespace Fifa_Simulation.Teams
             allTeams.AddRange(GetEasternEuropeTeams());
             allTeams.AddRange(GetSouthAmericaTeams());
             allTeams.AddRange(GetAmericasTeams());
-            allTeams.AddRange(GetEastAsiaTeams());
-            allTeams.AddRange(GetMiddleEastTeams());
-            allTeams.AddRange(GetAfricaTeams());
-            allTeams.AddRange(GetWildcardTeams());
+            allTeams.AddRange(GetROWTeams());
+            allTeams.AddRange(GetMEATeams());
 
             return allTeams;
         }

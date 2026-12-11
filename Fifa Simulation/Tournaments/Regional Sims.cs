@@ -268,18 +268,16 @@ namespace Fifa_Simulation.Tournaments
             {
                 64 => ("Western Europe", 10),
 
-                32 => ("Central Europe", 6),
+                32 => ("Central Europe", 4),
 
-                16 when firstTeam == "Inter Milan" => ("Italy", 4),
+                16 when firstTeam == "Inter Milan" => ("Italy", 5),
                 16 when firstTeam == "Shakhtar Donetsk" => ("Eastern Europe", 3),
-                16 when firstTeam == "Palmeiras" => ("South America", 2),
+                16 when firstTeam == "Palmeiras" => ("South America", 4),
+                16 when firstTeam == "Club America" => ("Americas", 3),
+                16 when firstTeam == "Adidas All Stars" => ("Rest of World", 2),
 
-                8 when firstTeam == "Club America" => ("Americas", 2),
-                8 when firstTeam == "Kawasaki Frontale" => ("East Asia", 1),
-                8 when firstTeam == "Adidas All Stars" => ("Wildcard", 2),
+                8 => ("Middle East & Africa", 1),
 
-                4 when firstTeam == "Al Hilal" => ("Middle East", 1),
-                4 when firstTeam == "Al Ahly" => ("Africa", 1),
 
                 _ => throw new ArgumentException($"Unknown region. Size:{teams.Count}, FirstTeam:{firstTeam}")
             };
