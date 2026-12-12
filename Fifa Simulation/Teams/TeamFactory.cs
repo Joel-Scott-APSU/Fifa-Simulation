@@ -11,8 +11,8 @@ namespace Fifa_Simulation.Teams
         public static List<Team> GetEasternEuropeTeams() => EasternEuropeTeams;
         public static List<Team> GetSouthAmericaTeams() => SouthAmericaTeams;
         public static List<Team> GetAmericasTeams() => AmericasTeams;
-        public static List<Team> GetMEATeams() => MiddleEastAndAfricaTeams;
-        public static List<Team> GetROWTeams() => RestOfWorldTeams;
+        public static List<Team> GetMiddleEastAndAfricaTeams() => MiddleEastAndAfricaTeams;
+        public static List<Team> GetRestOfWorldTeams() => RestOfWorldTeams;
 
         // WESTERN EUROPE (64)
         private static readonly List<Team> WesternEuropeTeams = new()
@@ -187,21 +187,40 @@ namespace Fifa_Simulation.Teams
             new Team("Gremio", 1850, "South America"),
 
             new Team("Racing Club", 1840, "South America"),
+            new Team("Atletico Mineiro", 1835, "South America"),
+            new Team("Fluminense", 1830, "South America"),
+            new Team("Botafogo", 1825, "South America"),
             new Team("Independiente", 1820, "South America"),
             new Team("San Lorenzo", 1810, "South America"),
+            new Team("Cruzeiro", 1805, "South America"),
+            new Team("Athletico Paranaense", 1800, "South America"),
+
             new Team("Atletico Nacional", 1790, "South America"),
+            new Team("Estudiantes", 1785, "South America"),
             new Team("Colo Colo", 1780, "South America"),
+            new Team("Velez Sarsfield", 1775, "South America"),
             new Team("Penarol", 1770, "South America"),
             new Team("Nacional", 1760, "South America"),
-            new Team("LDU Quito", 1750, "South America")
+            new Team("LDU Quito", 1750, "South America"),
+            new Team("Independiente del Valle", 1745, "South America"),
+
+            new Team("Santos", 1735, "South America"),
+            new Team("Vasco da Gama", 1725, "South America"),
+            new Team("Cerro Porteno", 1715, "South America"),
+            new Team("Olimpia", 1705, "South America"),
+            new Team("Millonarios", 1695, "South America"),
+            new Team("Universidad de Chile", 1685, "South America"),
+            new Team("Sporting Cristal", 1675, "South America"),
+            new Team("Bolivar", 1665, "South America")
         };
+
 
         // AMERICAS (16)
         private static readonly List<Team> AmericasTeams = new()
         {
+            new Team("Club América", 1840, "Americas"),
             new Team("Nashville SC", 2200, "Americas"),
             new Team("Inter Miami", 2150, "Americas"),
-            new Team("Club America", 1840, "Americas"),
             new Team("Monterrey", 1830, "Americas"),
             new Team("Tigres UANL", 1820, "Americas"),
             new Team("Cruz Azul", 1815, "Americas"),
@@ -243,14 +262,14 @@ namespace Fifa_Simulation.Teams
         // MEA (Middle East & Africa) (8)
         private static readonly List<Team> MiddleEastAndAfricaTeams = new()
         {
-            new Team("Al Hilal", 1780, "Middle East & Africa"),
-            new Team("Al Nassr", 1750, "Middle East & Africa"),
-            new Team("Al Ahli", 1730, "Middle East & Africa"),
-            new Team("Al Sadd", 1710, "Middle East & Africa"),
-            new Team("Al Ahly", 1770, "Middle East & Africa"),
-            new Team("Wydad Casablanca", 1740, "Middle East & Africa"),
-            new Team("Esperance Tunis", 1730, "Middle East & Africa"),
-            new Team("Zamalek", 1720, "Middle East & Africa")
+            new Team("Al Hilal", 1780, "Middle East And Africa"),
+            new Team("Al Nassr", 1750, "Middle East And Africa"),
+            new Team("Al Ahli", 1730, "Middle East And Africa"),
+            new Team("Al Sadd", 1710, "Middle East And Africa"),
+            new Team("Al Ahly", 1770, "Middle East And Africa"),
+            new Team("Wydad Casablanca", 1740, "Middle East And Africa"),
+            new Team("Esperance Tunis", 1730, "Middle East And Africa"),
+            new Team("Zamalek", 1720, "Middle East And Africa")
         };
 
         public static List<Team> GetAllTeams()
@@ -263,8 +282,8 @@ namespace Fifa_Simulation.Teams
             allTeams.AddRange(GetEasternEuropeTeams());
             allTeams.AddRange(GetSouthAmericaTeams());
             allTeams.AddRange(GetAmericasTeams());
-            allTeams.AddRange(GetROWTeams());
-            allTeams.AddRange(GetMEATeams());
+            allTeams.AddRange(GetRestOfWorldTeams());
+            allTeams.AddRange(GetMiddleEastAndAfricaTeams());
 
             return allTeams;
         }

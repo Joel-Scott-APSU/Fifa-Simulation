@@ -152,61 +152,6 @@ namespace Fifa_Simulation.Tournaments
             );
         }
 
-        public void Simulate4TeamRegion(List<Team> teams, int simNumber, string regionName, StreamWriter writer)
-        {
-            if (teams == null) throw new ArgumentNullException(nameof(teams));
-            if (writer == null) throw new ArgumentNullException(nameof(writer));
-            if (teams.Count != 4) throw new ArgumentException("4-team region requires exactly 4 teams.");
-
-            ResetEventStats(teams);
-
-            writer.WriteLine($"\n==================================================");
-            writer.WriteLine($"{regionName.ToUpper()} - REGIONAL EVENT {simNumber + 1}");
-            writer.WriteLine("==================================================");
-
-            var h2h = new HeadToHead();
-
-            // Round robin group
-            for (int i = 0; i < teams.Count; i++)
-            {
-                for (int j = i + 1; j < teams.Count; j++)
-                {
-                    PlayMatch(teams[i], teams[j], h2h);
-                }
-            }
-
-            var standings = GetStandingsWithH2H(teams, h2h);
-
-            PrintGroupStandings(standings, 1, writer);
-
-            // 3rd and 4th locked from group standings
-            standings[2].Seed = 3;
-            standings[3].Seed = 4;
-
-            // Final between top 2
-            writer.WriteLine($"\n=== {regionName.ToUpper()} FINAL ===");
-
-            Team finalistA = standings[0];
-            Team finalistB = standings[1];
-
-            MatchResult result = new Match(finalistA, finalistB).Play();
-            Team winner = result.Winner;
-            Team loser = winner == finalistA ? finalistB : finalistA;
-
-            winner.Seed = 1;
-            loser.Seed = 2;
-
-            writer.WriteLine($"{finalistA.name} vs {finalistB.name} --- Winner: {winner.name}");
-
-            foreach (var team in teams)
-            {
-                PointsAwarder.Award4TeamRegionPoints(team, simNumber);
-
-                if (team.RegionalFinishes != null && simNumber < team.RegionalFinishes.Length)
-                    team.RegionalFinishes[simNumber] = team.Seed;
-            }
-        }
-
         public List<Team> RunRegionThreeTimes(
             List<Team> teams,
             StreamWriter writer,
@@ -244,10 +189,6 @@ namespace Fifa_Simulation.Tournaments
                     case 8:
                         Simulate8TeamRegion(teams, sim, regionName, writer);
                         break;
-
-                    case 4:
-                        Simulate4TeamRegion(teams, sim, regionName, writer);
-                        break;
                 }
             }
 
@@ -266,17 +207,18 @@ namespace Fifa_Simulation.Tournaments
 
             return teams.Count switch
             {
-                64 => ("Western Europe", 10),
+                64 => ("Western Europe", 12),
 
-                32 => ("Central Europe", 4),
+                32 when firstTeam == "Red Bull Salzburg" => ("Central Europe", 4),
+                32 when firstTeam == "Palmeiras" => ("South America", 4),
 
-                16 when firstTeam == "Inter Milan" => ("Italy", 5),
-                16 when firstTeam == "Shakhtar Donetsk" => ("Eastern Europe", 3),
-                16 when firstTeam == "Palmeiras" => ("South America", 4),
-                16 when firstTeam == "Club America" => ("Americas", 3),
-                16 when firstTeam == "Adidas All Stars" => ("Rest of World", 2),
 
-                8 => ("Middle East & Africa", 1),
+                16 when firstTeam == "Inter Milan" => ("Italy", 4),
+                16 when firstTeam == "Shakhtar Donetsk" => ("Eastern Europe", 2),
+                16 when firstTeam == "Club América" => ("Americas", 3),
+                16 when firstTeam == "Adidas All Stars" => ("Rest Of World", 2),
+
+                8 => ("Middle East And Africa", 1),
 
 
                 _ => throw new ArgumentException($"Unknown region. Size:{teams.Count}, FirstTeam:{firstTeam}")

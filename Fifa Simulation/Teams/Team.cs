@@ -91,8 +91,8 @@ namespace Fifa_Simulation.Teams
                     "Eastern Europe" => "EE",
                     "South America" => "SA",
                     "Americas" => "AM",
-                    "Rest of World" => "RoW",
-                    "Middle East & Africa" => "MEA",
+                    "Rest of World" => "ROW",
+                    "Middle East And Africa" => "MEA",
                     _ => Region
                 };
             }

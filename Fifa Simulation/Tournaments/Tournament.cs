@@ -50,8 +50,8 @@ namespace Fifa_Simulation.Tournaments
                         regionalQualifiers.EasternEurope,
                         regionalQualifiers.SouthAmerica,
                         regionalQualifiers.Americas,
-                        regionalQualifiers.ROW,
-                        regionalQualifiers.MEA)
+                        regionalQualifiers.RestOfWorld,
+                        regionalQualifiers.MiddleEastAndAfrica)
                     : MajorSeeder.SeedMajorFromPreviousResults(
                         previousMajorFinalOrder,
                         regionalQualifiers.WesternEurope,
@@ -60,8 +60,8 @@ namespace Fifa_Simulation.Tournaments
                         regionalQualifiers.EasternEurope,
                         regionalQualifiers.SouthAmerica,
                         regionalQualifiers.Americas,
-                        regionalQualifiers.ROW,
-                        regionalQualifiers.MEA);
+                        regionalQualifiers.RestOfWorld,
+                        regionalQualifiers.MiddleEastAndAfrica);
 
                 PrintMajorSeeds(majorTeams, writer, sim + 1);
 
@@ -147,8 +147,8 @@ namespace Fifa_Simulation.Tournaments
             var easternEuropeTeams = TeamFactory.GetEasternEuropeTeams();
             var southAmericaTeams = TeamFactory.GetSouthAmericaTeams();
             var americasTeams = TeamFactory.GetAmericasTeams();
-            var MEAteams = TeamFactory.GetMEATeams();
-            var ROWteams = TeamFactory.GetROWTeams();
+            var MEAteams = TeamFactory.GetMiddleEastAndAfricaTeams();
+            var ROWteams = TeamFactory.GetRestOfWorldTeams();
 
 
             var regionalResults = new List<RegionalResult>();
@@ -156,7 +156,7 @@ namespace Fifa_Simulation.Tournaments
             void RunRegion(List<Team> teams)
             {
                 var info = Regional_Sims.GetRegionInfo(teams);
-
+                
                 var qualifiers = sims.RunRegionThreeTimes(teams, writer, resetPoints: true);
 
                 regionalResults.Add(new RegionalResult
@@ -174,8 +174,8 @@ namespace Fifa_Simulation.Tournaments
             RunRegion(easternEuropeTeams);
             RunRegion(southAmericaTeams);
             RunRegion(americasTeams);
-            RunRegion(MEAteams);
             RunRegion(ROWteams);
+            RunRegion(MEAteams);
 
             writer.WriteLine("\n==================================================");
             writer.WriteLine("FINAL REGIONAL STANDINGS - ALL REGIONS");
@@ -191,6 +191,7 @@ namespace Fifa_Simulation.Tournaments
                 );
             }
 
+
             return new RegionalQualifierSet
             {
                 WesternEurope = regionalResults.First(r => r.RegionName == "Western Europe").Qualifiers,
@@ -199,10 +200,8 @@ namespace Fifa_Simulation.Tournaments
                 EasternEurope = regionalResults.First(r => r.RegionName == "Eastern Europe").Qualifiers,
                 SouthAmerica = regionalResults.First(r => r.RegionName == "South America").Qualifiers,
                 Americas = regionalResults.First(r => r.RegionName == "Americas").Qualifiers,
-                ROW = regionalResults.First(r => r.RegionName == "ROW").Qualifiers,
-                MEA = regionalResults.First(r => r.RegionName == "MEA").Qualifiers,
-                Africa = regionalResults.First(r => r.RegionName == "Africa").Qualifiers,
-                Wildcard = regionalResults.First(r => r.RegionName == "Wildcard").Qualifiers
+                RestOfWorld = regionalResults.First(r => r.RegionName == "Rest Of World").Qualifiers,
+                MiddleEastAndAfrica = regionalResults.First(r => r.RegionName == "Middle East And Africa").Qualifiers
             };
         }
     
@@ -465,10 +464,8 @@ namespace Fifa_Simulation.Tournaments
             public List<Team> EasternEurope { get; set; }
             public List<Team> SouthAmerica { get; set; }
             public List<Team> Americas { get; set; }
-            public List<Team> EastAsia { get; set; }
-            public List<Team> MiddleEast { get; set; }
-            public List<Team> Africa { get; set; }
-            public List<Team> Wildcard { get; set; }
+            public List<Team> RestOfWorld { get; set; }
+            public List<Team> MiddleEastAndAfrica { get; set; }
         }
 
         private class RegionalResult

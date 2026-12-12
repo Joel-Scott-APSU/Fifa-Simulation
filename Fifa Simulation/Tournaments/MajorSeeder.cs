@@ -14,8 +14,8 @@ namespace Fifa_Simulation.Tournaments
             List<Team> easternEurope,
             List<Team> southAmerica,
             List<Team> americas,
-            List<Team> ROW,
-            List<Team> MEA)
+            List<Team> RestOfWorld,
+            List<Team> MiddleEastAndAfrica)
         {
             if (westernEurope == null) throw new ArgumentNullException(nameof(westernEurope));
             if (centralEurope == null) throw new ArgumentNullException(nameof(centralEurope));
@@ -23,56 +23,62 @@ namespace Fifa_Simulation.Tournaments
             if (easternEurope == null) throw new ArgumentNullException(nameof(easternEurope));
             if (southAmerica == null) throw new ArgumentNullException(nameof(southAmerica));
             if (americas == null) throw new ArgumentNullException(nameof(americas));
-            if (ROW == null) throw new ArgumentNullException(nameof(ROW));
-            if (MEA == null) throw new ArgumentNullException(nameof(MEA));
+            if (RestOfWorld == null) throw new ArgumentNullException(nameof(RestOfWorld));
+            if (MiddleEastAndAfrica == null) throw new ArgumentNullException(nameof(MiddleEastAndAfrica));
 
-            if (westernEurope.Count < 10) throw new ArgumentException("Western Europe must have at least 10 qualified teams.");
-            if (centralEurope.Count < 6) throw new ArgumentException("Central Europe must have at least 6 qualified teams.");
+            if (westernEurope.Count < 12) throw new ArgumentException("Western Europe must have at least 12 qualified teams.");
+            if (centralEurope.Count < 4) throw new ArgumentException("Central Europe must have at least 4 qualified teams.");
             if (italy.Count < 4) throw new ArgumentException("Italy must have at least 4 qualified teams.");
-            if (easternEurope.Count < 3) throw new ArgumentException("Eastern Europe must have at least 3 qualified teams.");
-            if (southAmerica.Count < 2) throw new ArgumentException("South America must have at least 2 qualified teams.");
-            if (americas.Count < 2) throw new ArgumentException("Americas must have at least 2 qualified teams.");
-            if (ROW.Count < 2) throw new ArgumentException("ROW must have at least 2 qualified teams.");
-            if (MEA.Count < 1) throw new ArgumentException("MEA must have at least 1 qualified team.");
+            if (easternEurope.Count < 2) throw new ArgumentException("Eastern Europe must have at least 2 qualified teams.");
+            if (southAmerica.Count < 4) throw new ArgumentException("South America must have at least 4 qualified teams.");
+            if (americas.Count < 3) throw new ArgumentException("Americas must have at least 3 qualified teams.");
+            if (RestOfWorld.Count < 2) throw new ArgumentException("Rest of World must have at least 2 qualified teams.");
+            if (MiddleEastAndAfrica.Count < 1) throw new ArgumentException("Middle East and Africa must have at least 1 qualified team.");
 
             var seeds = new List<Team>
             {
+                // Pot 1 (Seeds 1–8)
                 westernEurope[0],
                 italy[0],
                 southAmerica[0],
                 westernEurope[1],
                 americas[0],
-                centralEurope[0],
                 westernEurope[2],
-                easternEurope[0],
-
                 italy[1],
                 southAmerica[1],
+
+                // Pot 2 (Seeds 9–16)
                 westernEurope[3],
-                centralEurope[1],
+                centralEurope[0],
+                easternEurope[0],
                 americas[1],
-                westernEurope[4],
-                easternEurope[1],
-                ROW[0],
-
                 italy[2],
-                westernEurope[5],
-                centralEurope[2],
-                easternEurope[2],
-                westernEurope[6],
-                italy[3],
-                ROW[0],
-                ROW[1],
+                southAmerica[2],
+                westernEurope[4],
+                RestOfWorld[0],
 
+                // Pot 3 (Seeds 17–24)
+                westernEurope[5],
+                italy[3],
+                southAmerica[3],
+                centralEurope[1],
+                westernEurope[6],
+                americas[2],
                 westernEurope[7],
-                centralEurope[3],
-                MEA[0],
+                easternEurope[1],
+
+                // Pot 4 (Seeds 25–32)
                 westernEurope[8],
-                MEA[0],
-                centralEurope[4],
+                centralEurope[2],
                 westernEurope[9],
-                centralEurope[5]
+                RestOfWorld[1],
+                westernEurope[10],
+                MiddleEastAndAfrica[0],
+                westernEurope[11],
+                centralEurope[3]
             };
+
+
 
             for (int i = 0; i < seeds.Count; i++)
                 seeds[i].Seed = i + 1;
@@ -88,8 +94,9 @@ namespace Fifa_Simulation.Tournaments
             List<Team> easternEurope,
             List<Team> southAmerica,
             List<Team> americas,
-            List<Team> ROW,
-            List<Team> MEA)
+            List<Team> RestOfWorld,
+            List<Team> MiddleEastAndAfrica)
+
         {
             if (previousMajorFinalOrder == null) throw new ArgumentNullException(nameof(previousMajorFinalOrder));
             if (previousMajorFinalOrder.Count != 32)
@@ -103,8 +110,8 @@ namespace Fifa_Simulation.Tournaments
                 ["Eastern Europe"] = easternEurope ?? throw new ArgumentNullException(nameof(easternEurope)),
                 ["South America"] = southAmerica ?? throw new ArgumentNullException(nameof(southAmerica)),
                 ["Americas"] = americas ?? throw new ArgumentNullException(nameof(americas)),
-                ["ROW"] = ROW ?? throw new ArgumentNullException(nameof(ROW)),
-                ["MEA"] = MEA ?? throw new ArgumentNullException(nameof(MEA))
+                ["Rest Of World"] = RestOfWorld ?? throw new ArgumentNullException(nameof(RestOfWorld)),
+                ["Middle East And Africa"] = MiddleEastAndAfrica ?? throw new ArgumentNullException(nameof(MiddleEastAndAfrica))
             };
 
             var regionUsage = qualifiersByRegion.Keys.ToDictionary(k => k, _ => 0, StringComparer.OrdinalIgnoreCase);
